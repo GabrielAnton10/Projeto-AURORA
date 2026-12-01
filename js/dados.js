@@ -12,7 +12,8 @@ const CONFIG={
  // Rotas opcionais para a API parar de aceitar os envios de um equipamento (veja INTEGRACAO.md). {id} vira o nome do equipamento.
  rotasEquip:{desconectar:'/api/v1/equipamentos/{id}/desconectar',reconectar:'/api/v1/equipamentos/{id}/reconectar'},
  // API de administradores (api/routes.py). Deixe '' se ela estiver registrada na mesma API (apiUrl).
- adminUrl:'http://localhost:8001',
+ // No PC (localhost) usa a API na porta 8001; no servidor (EC2) usa o mesmo endereço do site (o Nginx repassa /api para a API).
+ adminUrl:(['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8001':location.origin),
  atualizarACadaMs:5000,                     // atualização automática (5 s)
  timeoutMs:8000,                           // sem resposta em 8 s = API desconectada
  urlFonte:'',                               // (opcional) endereço de um JSON {"url":"https://..."} com a URL atual da API

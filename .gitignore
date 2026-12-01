@@ -1,2 +1,5 @@
-﻿# Copia duplicada antiga do projeto (nao versionar)
+# Copia duplicada antiga do projeto (nao versionar)
 Projeto-AURORA/
+
+# Variaveis do servidor (chave secreta)
+.env
